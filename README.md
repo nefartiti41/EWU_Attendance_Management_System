@@ -2,6 +2,17 @@
 
 An Oracle APEX and Oracle Database course project for CSE302, East West University. It manages students, faculty, courses, sections, enrollments, class sessions and daily attendance.
 
+## Explore the project
+
+- [Installation and APEX import guide](docs/INSTALLATION.md)
+- [15 documented test cases and evidence](docs/TEST_CASES.md)
+- [Two-minute demo plan, architecture and challenges](docs/DEMO_WALKTHROUGH.md)
+- [SQL query guide](database/SQL_Query_Guide.sql)
+- [Project report](docs/EWU_Project_Report.pdf)
+- [Presentation slides](presentation/EWU_Attendance_Management_System.pptx)
+
+**Stack:** Oracle APEX · Oracle Database · SQL · PL/SQL · HTML · CSS · JavaScript
+
 ## Features
 
 - Mark one student in one class session as **Present**, **Absent** or **Late**, with automatic saving and an optional **Reason**.
