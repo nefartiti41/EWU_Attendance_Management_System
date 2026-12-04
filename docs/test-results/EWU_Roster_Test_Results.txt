@@ -1,0 +1,20 @@
+Observed 9 November 2026 (Bangladesh session).
+Upgrade: 8 statements processed, 8 successful, 0 errors.
+Validation: 5 statements processed, 5 successful, 0 errors.
+PASS removed status rejected (CHECK error -2290).
+PASS Present, Absent, Late accepted.
+PASS no unsupported active statuses.
+PASS percentage = round(100*(Present+Late)/eligible sessions,2).
+ALL 4 ROSTER TESTS PASSED; TEST CHANGES ROLLED BACK.
+Active status counts: Absent 142; Late 40; Present 268; total 450.
+Section attendance: 1=71.67%; 2=66.67%; 3=68.00%; 4=66.67%. Critical enrollments: 6. Invalid EWU objects: none.
+
+Runtime: CSE302 / 2026-10-01 / Section 1 loaded 12 distinct IDs (2026-1-001 through 012).
+Absent, Late, Present buttons saved student 001 only; final restored Present.
+Reason text persisted after Reload class; final restored empty.
+Course/date filter restricted to the two CSE302 sessions on Oct 1.
+Student search 2026-1-001 returned one row.
+Status filter Absent returned only Absent rows.
+Summary and Low Attendance Alerts no longer expose removed-status count.
+Attendance Sheet column heading Reason.
+Raw historical audit values preserved; legacy values labeled Legacy status in UI.

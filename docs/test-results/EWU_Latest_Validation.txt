@@ -1,0 +1,10 @@
+9 November 2026
+Official course corrections: 6 statements processed, 6 successful, 0 errors; 4 courses selected.
+Email validation: 2 rejection tests passed in earlier authenticated session; 30 student and 3 faculty addresses have required domains.
+Student Department report filter: 30 records narrowed to expected 6, then filter removed.
+Saved filter help: Students, Faculty, Courses, Sections, Enrollments, Class Sessions, Mark Attendance, Summary, Alerts, Sheet, Audit.
+Saved About page: three supplied team members and IDs.
+Runtime session expired; remaining form, chart, image-render and download acceptance tests pending sign-in.
+No application export available because browser blocked the export.
+
+Fractional credit runtime test PASS: saved CSE302 as 4.5; report displayed 4.50; reopened form returned 4.5. Form/report decimal format set.

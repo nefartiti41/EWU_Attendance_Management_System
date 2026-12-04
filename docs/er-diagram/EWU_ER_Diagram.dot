@@ -1,0 +1,29 @@
+digraph ER {
+graph [rankdir=TB, bgcolor="white", pad=0.5, nodesep=0.7, ranksep=0.8, splines=polyline, label="EWU Attendance Management System | Physical ER Diagram
+PK = primary key   FK = foreign key   UQ = unique
+Each solid edge: one parent to zero or more children; each child has one required parent.", labelloc=t, fontsize=20, fontname="Helvetica"];
+node [shape=plain,fontname="Helvetica"];
+edge [fontname="Helvetica",fontsize=10,color="#526a82",dir=both,arrowtail=tee,arrowhead=crow];
+Department [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Department</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK department_id</TD></TR><TR><TD ALIGN="LEFT">UQ department_name</TD></TR></TABLE>>];
+Student [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Student</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK student_id</TD></TR><TR><TD ALIGN="LEFT">UQ student_no</TD></TR><TR><TD ALIGN="LEFT">student_name</TD></TR><TR><TD ALIGN="LEFT">FK department_id</TD></TR><TR><TD ALIGN="LEFT">UQ email</TD></TR><TR><TD ALIGN="LEFT">phone</TD></TR><TR><TD ALIGN="LEFT">batch</TD></TR></TABLE>>];
+Faculty [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Faculty</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK faculty_id</TD></TR><TR><TD ALIGN="LEFT">faculty_name</TD></TR><TR><TD ALIGN="LEFT">FK department_id</TD></TR><TR><TD ALIGN="LEFT">UQ email</TD></TR><TR><TD ALIGN="LEFT">phone</TD></TR></TABLE>>];
+Course [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Course</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK course_id</TD></TR><TR><TD ALIGN="LEFT">UQ course_code</TD></TR><TR><TD ALIGN="LEFT">course_name</TD></TR><TR><TD ALIGN="LEFT">credit</TD></TR></TABLE>>];
+Section [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Section</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK section_id</TD></TR><TR><TD ALIGN="LEFT">FK course_id</TD></TR><TR><TD ALIGN="LEFT">FK faculty_id</TD></TR><TR><TD ALIGN="LEFT">section_no</TD></TR><TR><TD ALIGN="LEFT">semester</TD></TR><TR><TD ALIGN="LEFT">room</TD></TR><TR><TD ALIGN="LEFT">class_day_time</TD></TR><TR><TD ALIGN="LEFT">UQ (course_id, section_no, semester)</TD></TR></TABLE>>];
+Enrollment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Enrollment</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK enrollment_id</TD></TR><TR><TD ALIGN="LEFT">FK student_id</TD></TR><TR><TD ALIGN="LEFT">FK section_id</TD></TR><TR><TD ALIGN="LEFT">enrollment_date</TD></TR><TR><TD ALIGN="LEFT">UQ (student_id, section_id)</TD></TR></TABLE>>];
+Class_Session [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Class Session</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK session_id</TD></TR><TR><TD ALIGN="LEFT">FK section_id</TD></TR><TR><TD ALIGN="LEFT">session_date</TD></TR><TR><TD ALIGN="LEFT">topic</TD></TR><TR><TD ALIGN="LEFT">session_type</TD></TR><TR><TD ALIGN="LEFT">UQ (section_id, session_date, session_type)</TD></TR></TABLE>>];
+Attendance [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Attendance</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK attendance_id</TD></TR><TR><TD ALIGN="LEFT">FK session_id</TD></TR><TR><TD ALIGN="LEFT">FK student_id</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR><TR><TD ALIGN="LEFT">remarks</TD></TR><TR><TD ALIGN="LEFT">UQ (session_id, student_id)</TD></TR></TABLE>>];
+Attendance_Audit [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#224a70"><TR><TD BGCOLOR="#224a70"><FONT COLOR="white"><B>Attendance Audit</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK audit_id</TD></TR><TR><TD ALIGN="LEFT">attendance_id (historical ID)</TD></TR><TR><TD ALIGN="LEFT">old_status</TD></TR><TR><TD ALIGN="LEFT">new_status</TD></TR><TR><TD ALIGN="LEFT">changed_by</TD></TR><TR><TD ALIGN="LEFT">changed_at</TD></TR></TABLE>>];
+Department -> Student [taillabel="1",headlabel="0..*",labeldistance=2];
+Department -> Faculty [taillabel="1",headlabel="0..*",labeldistance=2];
+Faculty -> Section [taillabel="1",headlabel="0..*",labeldistance=2];
+Course -> Section [taillabel="1",headlabel="0..*",labeldistance=2];
+Student -> Enrollment [taillabel="1",headlabel="0..*",labeldistance=2];
+Section -> Enrollment [taillabel="1",headlabel="0..*",labeldistance=2];
+Section -> Class_Session [taillabel="1",headlabel="0..*",labeldistance=2];
+Class_Session -> Attendance [taillabel="1",headlabel="0..*",labeldistance=2];
+Student -> Attendance [taillabel="1",headlabel="0..*",labeldistance=2];
+Attendance -> Attendance_Audit [style=dashed,dir=forward,arrowhead=normal,label="status-change trigger
+logical reference; no FK"];
+{rank=same;Student;Faculty;Course;}
+{rank=same;Enrollment;Class_Session;}
+}

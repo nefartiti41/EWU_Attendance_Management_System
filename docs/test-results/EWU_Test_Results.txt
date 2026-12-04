@@ -1,0 +1,220 @@
+Script:
+EWU - Query Portfolio and Validation  
+Status:
+Complete  
+View:
+Detail
+	
+Summary
+ 
+Show:
+Statement
+	
+Results
+	
+Feedback
+ 
+Go
+Create AppEdit Script
+select student_no,student_name,email from ewu_student where batch='Spring 2026' and phone is not null order by student_no
+STUDENT_NO	STUDENT_NAME	EMAIL
+2026-1-001	Demo Student 01	student1@example.com
+2026-1-002	Demo Student 02	student2@example.com
+2026-1-003	Demo Student 03	student3@example.com
+2026-1-004	Demo Student 04	student4@example.com
+2026-1-005	Demo Student 05	student5@example.com
+2026-1-006	Demo Student 06	student6@example.com
+2026-1-007	Demo Student 07	student7@example.com
+2026-1-008	Demo Student 08	student8@example.com
+2026-1-009	Demo Student 09	student9@example.com
+2026-1-010	Demo Student 10	student10@example.com
+2026-1-011	Demo Student 11	student11@example.com
+2026-1-012	Demo Student 12	student12@example.com
+2026-1-013	Demo Student 13	student13@example.com
+2026-1-014	Demo Student 14	student14@example.com
+2026-1-015	Demo Student 15	student15@example.com
+2026-1-016	Demo Student 16	student16@example.com
+2026-1-017	Demo Student 17	student17@example.com
+2026-1-018	Demo Student 18	student18@example.com
+2026-1-019	Demo Student 19	student19@example.com
+2026-1-020	Demo Student 20	student20@example.com
+2026-1-021	Demo Student 21	student21@example.com
+2026-1-022	Demo Student 22	student22@example.com
+2026-1-023	Demo Student 23	student23@example.com
+2026-1-024	Demo Student 24	student24@example.com
+2026-1-025	Demo Student 25	student25@example.com
+2026-1-026	Demo Student 26	student26@example.com
+2026-1-027	Demo Student 27	student27@example.com
+2026-1-028	Demo Student 28	student28@example.com
+2026-1-029	Demo Student 29	student29@example.com
+2026-1-030	Demo Student 30	student30@example.com
+
+30 rows selected. 0.01 seconds
+select session_id,section_id,session_date,topic from ewu_class_session where session_type='Lab' and session_date>=date '2026-10-15'
+SESSION_ID	SECTION_ID	SESSION_DATE	TOPIC
+28	1	10/22/2026	Module 8: SQL and relational design
+38	2	10/22/2026	Module 8: SQL and transactions
+48	3	10/22/2026	Module 8: Data structures practice
+58	4	10/22/2026	Module 8: Circuit analysis
+
+4 rows selected. 0.02 seconds
+select f.faculty_name,c.course_code,s.section_no,s.room from ewu_faculty f inner join ewu_section s on s.faculty_id=f.faculty_id inner join ewu_course c on c.course_id=s.course_id order by f.faculty_name
+FACULTY_NAME	COURSE_CODE	SECTION_NO	ROOM
+Farhan Ahmed	CSE225	1	AB-501
+Farhan Ahmed	CSE302	2	AB-402
+Nusrat Islam	EEE101	1	AB-601
+Sadia Rahman	CSE302	1	AB-401
+
+4 rows selected. 0.02 seconds
+select c.course_code,c.course_name from ewu_course c left join ewu_section s on s.course_id=c.course_id where s.section_id is null
+COURSE_CODE	COURSE_NAME
+CSE325	Operating Systems
+
+Statement processed. 0.01 seconds
+select d.department_name,count(st.student_id) student_count from ewu_student st right join ewu_department d on d.department_id=st.department_id group by d.department_name
+DEPARTMENT_NAME	STUDENT_COUNT
+Computer Science and Engineering	24
+Electrical and Electronic Engineering	6
+Business Administration	0
+
+3 rows selected. 0.01 seconds
+select section_id,count(*) enrollment_count from ewu_enrollment group by section_id having count(*)>=10
+SECTION_ID	ENROLLMENT_COUNT
+1	12
+3	15
+2	12
+
+3 rows selected. 0.00 seconds
+select c.course_code,count(*) late_records from ewu_attendance a join ewu_class_session cs on cs.session_id=a.session_id join ewu_section s on s.section_id=cs.section_id join ewu_course c on c.course_id=s.course_id where a.status='Late' group by c.course_code having count(*)>=5
+COURSE_CODE	LATE_RECORDS
+CSE302	20
+CSE225	12
+EEE101	8
+
+3 rows selected. 0.04 seconds
+select st.student_no,st.student_name from ewu_student st where st.student_id in (select e.student_id from ewu_enrollment e join ewu_section s on s.section_id=e.section_id join ewu_course c on c.course_id=s.course_id where c.course_code='CSE302') and st.student_id in (select e.student_id from ewu_enrollment e join ewu_section s on s.section_id=e.section_id join ewu_course c on c.course_id=s.course_id where c.course_code='CSE225')
+STUDENT_NO	STUDENT_NAME
+2026-1-001	Demo Student 01
+2026-1-002	Demo Student 02
+2026-1-003	Demo Student 03
+2026-1-004	Demo Student 04
+2026-1-005	Demo Student 05
+2026-1-006	Demo Student 06
+2026-1-007	Demo Student 07
+2026-1-008	Demo Student 08
+2026-1-009	Demo Student 09
+2026-1-010	Demo Student 10
+2026-1-011	Demo Student 11
+2026-1-012	Demo Student 12
+2026-1-013	Demo Student 13
+2026-1-014	Demo Student 14
+2026-1-015	Demo Student 15
+
+15 rows selected. 0.01 seconds
+select v.student_no,v.course_code,v.section_no,v.attendance_pct from ewu_attendance_summary v where v.attendance_pct>(select avg(x.attendance_pct) from ewu_attendance_summary x where x.section_id=v.section_id)
+STUDENT_NO	COURSE_CODE	SECTION_NO	ATTENDANCE_PCT
+2026-1-001	CSE302	1	88.89
+2026-1-002	CSE302	1	88.89
+2026-1-003	CSE302	1	88.89
+2026-1-004	CSE302	1	88.89
+2026-1-005	CSE302	1	88.89
+2026-1-006	CSE302	1	87.5
+2026-1-008	CSE302	1	88.89
+2026-1-009	CSE302	1	88.89
+2026-1-013	CSE302	2	88.89
+2026-1-015	CSE302	2	77.78
+2026-1-016	CSE302	2	77.78
+2026-1-017	CSE302	2	77.78
+2026-1-018	CSE302	2	77.78
+2026-1-019	CSE302	2	77.78
+2026-1-020	CSE302	2	88.89
+2026-1-022	CSE302	2	88.89
+2026-1-023	CSE302	2	87.5
+2026-1-024	CSE302	2	88.89
+2026-1-001	CSE225	1	88.89
+2026-1-002	CSE225	1	88.89
+2026-1-003	CSE225	1	88.89
+2026-1-004	CSE225	1	87.5
+2026-1-005	CSE225	1	77.78
+2026-1-006	CSE225	1	77.78
+2026-1-008	CSE225	1	77.78
+2026-1-009	CSE225	1	77.78
+2026-1-010	CSE225	1	88.89
+2026-1-011	CSE225	1	88.89
+2026-1-012	CSE225	1	88.89
+2026-1-013	CSE225	1	87.5
+2026-1-015	CSE225	1	88.89
+2026-1-025	EEE101	1	77.78
+2026-1-026	EEE101	1	77.78
+2026-1-027	EEE101	1	77.78
+2026-1-029	EEE101	1	77.78
+2026-1-030	EEE101	1	87.5
+
+36 rows selected. 0.03 seconds
+select section_id,round(100*sum(present_count+late_count)/nullif(sum(total_sessions-excused_count),0),2) weighted_pct,dense_rank() over(order by 100*sum(present_count+late_count)/nullif(sum(total_sessions-excused_count),0) desc) section_rank from ewu_attendance_summary group by section_id
+SECTION_ID	WEIGHTED_PCT	SECTION_RANK
+1	79.63	1
+3	75.56	2
+2	73.39	3
+4	70.37	4
+
+4 rows selected. 0.04 seconds
+select student_no,course_code,section_no,attendance_pct,risk_level from ewu_at_risk where risk_level='Critical'
+STUDENT_NO	COURSE_CODE	SECTION_NO	ATTENDANCE_PCT	RISK_LEVEL
+2026-1-007	CSE302	1	20	Critical
+2026-1-014	CSE302	2	30	Critical
+2026-1-021	CSE302	2	30	Critical
+2026-1-007	CSE225	1	20	Critical
+2026-1-014	CSE225	1	20	Critical
+2026-1-028	EEE101	1	30	Critical
+
+6 rows selected. 0.03 seconds
+select 'Students' entity,count(*) total from ewu_student union all select 'Enrollments',count(*) from ewu_enrollment union all select 'Sessions',count(*) from ewu_class_session union all select 'Attendance',count(*) from ewu_attendance
+ENTITY	TOTAL
+Students	30
+Enrollments	45
+Sessions	40
+Attendance	450
+
+4 rows selected. 0.00 seconds
+select object_name,object_type,status from user_objects where object_name like 'EWU_%' and status<>'VALID'
+no data found
+
+Statement processed. 0.05 seconds
+declare n number; sid number; aid number; orig varchar2(10); bad number:=0; procedure pass(t varchar2) is begin dbms_output.put_line('PASS: '||t); end; begin 
+savepoint ewu_test; 
+select min(session_id) into sid from ewu_class_session where section_id=1; 
+select min(attendance_id) into aid from ewu_attendance where session_id=sid; 
+begin insert into ewu_attendance(session_id,student_id,status) select session_id,student_id,status from ewu_attendance where attendance_id=aid; bad:=bad+1; exception when dup_val_on_index then pass('Duplicate attendance blocked'); end; 
+begin insert into ewu_attendance(session_id,student_id,status) values(sid,30,'Present'); bad:=bad+1; exception when others then if sqlcode=-20001 then pass('Non-enrolled student blocked'); else raise; end if; end; 
+begin update ewu_attendance set status='Invalid' where attendance_id=aid; bad:=bad+1; exception when others then if sqlcode=-2290 then pass('Invalid status blocked'); else raise; end if; end; 
+select status into orig from ewu_attendance where attendance_id=aid; 
+select count(*) into n from ewu_attendance_audit where attendance_id=aid; 
+update ewu_attendance set status=case orig when 'Present' then 'Late' else 'Present' end where attendance_id=aid; 
+select count(*)-n into n from ewu_attendance_audit where attendance_id=aid; 
+if n=1 then pass('Status change audited'); else bad:=bad+1; end if; 
+insert into ewu_class_session(section_id,session_date,topic,session_type) values(1,date '2026-11-01','Temporary validation session','Lecture') returning session_id into sid; 
+select count(*) into n from ewu_attendance where session_id=sid and status='Absent'; 
+if n=12 then pass('New session creates 12 Absent roster entries'); else bad:=bad+1; end if; 
+rollback to ewu_test; 
+if bad>0 then raise_application_error(-20010,'Failed tests: '||bad); end if; 
+dbms_output.put_line('ALL 5 TESTS PASSED; TEST CHANGES ROLLED BACK'); 
+exception when others then rollback to ewu_test; raise; end; 
+PASS: Duplicate attendance blocked
+PASS: Non-enrolled student blocked
+PASS: Invalid status blocked
+PASS: Status change audited
+PASS: New session creates 12 Absent roster entries
+ALL 5 TESTS PASSED; TEST CHANGES ROLLED BACK
+
+
+1 row(s) updated. 0.07 seconds
+Run By	NEFARTITI41@GMAIL.COM
+Parsing Schema	WKSP_NEFA
+Script Started	Monday, November 09, 2026
+	65 seconds ago
+Elapsed time	0.41 seconds
+Statements Processed	14
+Successful	14
+With Errors	0
+Download
