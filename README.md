@@ -2,8 +2,6 @@
 
 An Oracle APEX and Oracle Database course project for CSE302, East West University. It manages students, faculty, courses, sections, enrollments, class sessions and daily attendance.
 
-![Attendance dashboard](docs/screenshots/Dashboard_Status_Courses.png)
-
 ## Features
 
 - Mark one student in one class session as **Present**, **Absent** or **Late**, with automatic saving and an optional **Reason**.
@@ -31,6 +29,35 @@ An Oracle APEX and Oracle Database course project for CSE302, East West Universi
 | [docs](docs/) | Project report, detailed schema, ER diagrams, screenshots and historical test evidence |
 | [presentation](presentation/) | Six-slide PowerPoint and complete group script |
 | [tools](tools/) | Original diagram/report generation scripts |
+
+## App screenshots
+
+Screenshots from the saved application demonstration, using fictional sample data.
+
+### Mark attendance
+Select a class session and update each student's status and Reason.
+
+![Mark attendance session roster](docs/screenshots/Session_Roster.png)
+
+### Attendance summary
+Review Present, Absent and Late totals and attendance percentages.
+
+![Attendance summary report](docs/screenshots/Attendance_Summary.png)
+
+### Course form
+Maintain course details with fractional credit values.
+
+![Course form with fractional credits](docs/screenshots/Course_Form.png)
+
+### Dashboard: attendance and courses
+View attendance status totals and course-level activity.
+
+![Attendance status and course dashboard](docs/screenshots/Dashboard_Status_Courses.png)
+
+### Dashboard: absence and risk
+Review absence patterns and students needing attendance follow-up.
+
+![Absence and attendance risk dashboard](docs/screenshots/Dashboard_Absence_Risk.png)
 
 ## Database design
 
