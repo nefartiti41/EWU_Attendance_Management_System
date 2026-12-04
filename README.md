@@ -8,7 +8,10 @@ An Oracle APEX and Oracle Database course project for CSE302, East West Universi
 - [15 documented test cases and evidence](docs/TEST_CASES.md)
 - [Two-minute demo plan, architecture and challenges](docs/DEMO_WALKTHROUGH.md)
 - [SQL query guide](database/SQL_Query_Guide.sql)
-- [Project report](docs/EWU_Project_Report.pdf)
+- [Updated 20-page project report with actual outputs and screenshots](docs/EWU_Project_Report.pdf)
+- [Editable Word report](docs/EWU_Project_Report_20_Pages.docx) · [OpenDocument report](docs/EWU_Project_Report_20_Pages.odt)
+- [Full SQL appendix](database/Appendix_A_Full_SQL.sql)
+- [Executed report queries and rollback-protected trigger tests](database/EWU_Report_Queries_and_Trigger_Tests.sql)
 - [Presentation slides](presentation/EWU_Attendance_Management_System.pptx)
 
 **Stack:** Oracle APEX · Oracle Database · SQL · PL/SQL · HTML · CSS · JavaScript
@@ -98,8 +101,12 @@ The physical column `STUDENT_NO` is the displayed Student ID; internal `STUDENT_
 
 ## Verification and version limits
 
-The saved package is dated 10 November 2026. Its captured evidence covers status/Reason persistence, enrollment rules, duplicate rejection, auditing, roster creation and fractional credits. Tests were not rerun against Oracle during this GitHub packaging session. The consolidated installer was not independently rerun on a second empty schema.
+**4 December 2026 update:** the 20-page report includes ten current query output screenshots, student/faculty form email errors, audit and roster before/after results, eight database tests (six rejected violations), six entity forms, current reports/dashboard, eight genuine survey submissions, AI disclosure and the team-confirmed contribution statement. Test mutations were rolled back or rejected.
 
-Later requested UI refinements, including replacement filters and chart colors, may not be represented in this snapshot. Historical screenshots and test logs describe the version they captured. Faculty-specific authorization is future work in the saved package; authentication alone does not establish role isolation.
+The current `Administration Rights` scheme returns `TRUE`, so faculty-specific role isolation is not implemented. Master counts remain below the revised minimum of ten for departments, faculty, courses and sections; future-date protection is partial. These gaps are disclosed in the report.
+
+The saved package is dated 10 November 2026. Its captured evidence covers status/Reason persistence, enrollment rules, duplicate rejection, auditing, roster creation and fractional credits. The new report evidence was rerun against Oracle on 4 December 2026; historical logs retain the results of their earlier runs. The consolidated installer was not independently rerun on a second empty schema.
+
+The current report captures the replacement course/section/room/session filters. Older standalone gallery images and source snapshots may not represent every later UI refinement or chart-color request. Historical screenshots and test logs describe the version they captured. Faculty-specific authorization is future work in the saved package; authentication alone does not establish role isolation.
 
 Demonstration people and attendance are fictional. Do not publish real attendance records or credentials. No login password is included. Historical project notes are retained in [docs/README.md](docs/README.md).
